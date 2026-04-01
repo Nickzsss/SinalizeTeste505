@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibrasTradutor MVP - MediaPipe</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+</head>
+<body>
+    <div class="app">
+        <!-- HEADER -->
+        <header class="header">
+            <h1>🤟 LibrasTradutor MVP</h1>
+            <p>Tradutor de LIBRAS com MediaPipe Hands</p>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+            <!-- CAMERA SECTION -->
+            <section class="camera-section">
+                <div class="camera-container">
+                    <video id="videoElement" autoplay playsinline></video>
+                    <canvas id="canvas"></canvas>
+                    
+                    <!-- Overlay info -->
+                    <div class="camera-overlay">
+                        <div class="gesture-display">
+                            <div class="gesture-name" id="gestureName">-</div>
+                            <div class="gesture-confidence" id="gestureConfidence">0%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="controls">
+                    <button id="btnStart" class="btn btn-primary">📷 Iniciar Câmera</button>
+                    <button id="btnStop" class="btn btn-secondary" disabled>⏹️ Parar</button>
+                    <button id="btnClear" class="btn btn-secondary" disabled>🗑️ Limpar</button>
+                </div>
+            </section>
+
+            <!-- TRANSLATION SECTION -->
+            <section class="translation-section">
+                <div class="history-box">
+                    <h3>📜 Histórico de Gestos</h3>
+                    <div id="historyContainer" class="history">
+                        <p class="empty-state">Nenhum gesto detectado ainda...</p>
+                    </div>
+                </div>
+
+                <div class="current-box">
+                    <h3>🤟 Gesto Atual</h3>
+                    <div id="currentGesture" class="current-display">
+                        <div class="emoji">-</div>
+                        <div class="info">
+                            <div class="name">-</div>
+                            <div class="description">-</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TEXT INPUT SECTION -->
+            <section class="input-section">
+                <h3>📝 Ou Traduza Texto</h3>
+                <div class="input-group">
+                    <textarea id="inputText" placeholder="Digite texto em português..." rows="4"></textarea>
+                    <button id="btnTranslate" class="btn btn-primary">🔄 Traduzir</button>
+                </div>
+            </section>
+
+            <!-- TEXT OUTPUT SECTION -->
+            <section id="outputSection" class="output-section" style="display: none;">
+                <h3>🤟 Tradução em LIBRAS</h3>
+                <div class="output-box">
+                    <div id="translationOutput" class="translation-output"></div>
+                </div>
+            </section>
+
+            <!-- MESSAGES -->
+            <div id="messageBox" class="message-box"></div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>LibrasTradutor MVP © 2026 | MediaPipe Hands</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="gestures-db.js"></script>
+    <script src="mediapipe-recognition.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
